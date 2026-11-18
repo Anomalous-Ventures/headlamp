@@ -315,7 +315,11 @@ func createTempKubeconfig(t *testing.T, content string) string {
 }
 
 func TestContext(t *testing.T) {
-	kubeConfigFile := config.GetDefaultKubeConfigPath()
+	// Allow an explicit test cluster without reading the workstation's config.
+	kubeConfigFile := os.Getenv("KUBECONFIG")
+	if kubeConfigFile == "" {
+		kubeConfigFile = config.GetDefaultKubeConfigPath()
+	}
 
 	configStore := kubeconfig.NewContextStore()
 
